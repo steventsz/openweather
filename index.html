@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <script src="https://code.jquery.com/jquery-4.0.0.js"
+            integrity="sha256-9fsHeVnKBvqh3FB2HYu7g2xseAZ5MlN6Kz/qnkASV8U="
+            crossorigin="anonymous"></script>
+    <script>
+        $(document).ready(function () {
+            $.ajax({
+                url: "https://api.openweathermap.org/data/2.5/weather?q=Auckland&appid=1dc98241eb8a3c1b55525a7f913f8b78", // The URL to send the request to
+                type: "GET",                         // The HTTP method (GET, POST, etc.)
+                dataType: "json",                   // The type of data expected from the server
+                success: function (response) {       // Callback if request is successful
+                    console.log("Data received:", response);
+                    $("#clouds").text(response.clouds.all);
+                    $("#temp").text(response.main.temp);
+                    $("#humidity").text(response.main.humidity);
+                },
+                error: function (xhr, status, error) { // Callback if request fails
+                    console.error("Request failed:", error);
+                }
+            });
+
+        })
+    </script>
+</head>
+<body>
+<h2>Auckland</h2>
+<p>Clouds: <span id="clouds"></span></p>
+<p>Temp: <span id="temp"></span></p>
+<p>Humidity: <span id="humidity"></span></p>
+</body>
+</html>
